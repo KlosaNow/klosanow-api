@@ -10,7 +10,7 @@ import {
 	badRequestError,
 } from "../../utils";
 
-import { deleteFilesFromS3, getFileSizeFromS3 } from "../../services";
+import { deleteFiles, getFileSize } from "../../services";
 
 const deleteLessonById = async (req: CustomRequest, res: Response) => {
 	try {
@@ -24,7 +24,7 @@ const deleteLessonById = async (req: CustomRequest, res: Response) => {
 		// try block so that the lesson deletion process
 		// does not terminate if there is no media
 		try {
-			const videoSize = await getFileSizeFromS3(videoKey!);
+			const videoSize = await getFileSize(videoKey!);
 			// Decrement user storage usage
 			const user = await User.findById(req.user._id);
 			if (!user) throw badRequestError("Invalid user");
@@ -33,13 +33,13 @@ const deleteLessonById = async (req: CustomRequest, res: Response) => {
 			await user.save();
 		} catch (err) {
 		} finally {
-			await deleteFilesFromS3([videoKey!]);
+			await deleteFiles([videoKey!]);
 		}
 
 		const thumbnailKey = lesson.thumbnailUrl.split("/").pop();
 
 		try {
-			const thumbnailSize = await getFileSizeFromS3(thumbnailKey!);
+			const thumbnailSize = await getFileSize(thumbnailKey!);
 			// Decrement user storage usage
 			const user = await User.findById(req.user._id);
 			if (!user) throw badRequestError("Invalid user");
@@ -49,7 +49,7 @@ const deleteLessonById = async (req: CustomRequest, res: Response) => {
 			await user.save();
 		} catch (err) {
 		} finally {
-			await deleteFilesFromS3([thumbnailKey!]);
+			await deleteFiles([thumbnailKey!]);
 		}
 
 		// Delete lesson object

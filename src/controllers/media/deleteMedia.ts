@@ -2,7 +2,7 @@ import { Response } from "express";
 import { StatusCodes } from "http-status-codes";
 
 import { User } from "../../models";
-import { deleteFilesFromS3, getFileSizeFromS3 } from "../../services";
+import { deleteFiles, getFileSize } from "../../services";
 import {
 	errorRes,
 	successRes,
@@ -21,8 +21,8 @@ const deleteMedia = async (req: CustomRequest, res: Response) => {
 		}
 
 		const fileKey = fileURL.split("/").pop();
-		const fileSize = await getFileSizeFromS3(fileKey);
-		await deleteFilesFromS3([fileKey]);
+		const fileSize = await getFileSize(fileKey);
+		await deleteFiles([fileKey]);
 
 		// Decrement user storage usage
 		if (user.storageUsage > fileSize) user.storageUsage -= fileSize;
