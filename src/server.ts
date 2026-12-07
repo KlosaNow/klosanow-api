@@ -6,7 +6,7 @@ import app from "./app";
 import { ChatSocketHandlers, StudyChatSocketHandlers } from "./sockets";
 import { authenticateSocket } from "./middleware";
 import { internalServerError } from "./utils";
-import { DATABASE_URI, PORT } from "./utils/config";
+import { CORS_ORIGINS, DATABASE_URI, PORT } from "./utils/config";
 
 const connectDB = async (url: string) => {
 	await mongoose.connect(url).then(() => console.log("Database connected"));
@@ -15,13 +15,7 @@ const connectDB = async (url: string) => {
 const server = createServer(app);
 const io = new Server(server, {
 	cors: {
-		origin: [
-			"https://klosanow-frontend.vercel.app",
-			"http://localhost:5173",
-			"https://klosanow-frontend-git-feature-study-chat-klosanow-frontend.vercel.app",
-			"https://devapp.klosanow.com",
-			"https://app.klosanow.com",
-		],
+		origin: CORS_ORIGINS,
 		credentials: true,
 	},
 });

@@ -3,6 +3,20 @@ dotenv.config();
 
 export const PORT = process.env.PORT || 5000;
 
+// Browser origins allowed to open a socket connection, comma separated
+export const CORS_ORIGINS = (
+	process.env.CORS_ORIGINS ||
+	[
+		"https://klosanow-frontend.vercel.app",
+		"http://localhost:5173",
+		"https://klosanow-frontend-git-feature-study-chat-klosanow-frontend.vercel.app",
+		"https://devapp.klosanow.com",
+		"https://app.klosanow.com",
+	].join(",")
+)
+	.split(",")
+	.map((origin) => origin.trim());
+
 export const DATABASE_URI = process.env.DATABASE_URI;
 
 export const JWT_SECRET = process.env.JWT_SECRET;
