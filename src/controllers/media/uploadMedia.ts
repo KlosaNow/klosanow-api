@@ -2,7 +2,7 @@ import { Response } from "express";
 import { StatusCodes } from "http-status-codes";
 
 import { User } from "../../models";
-import { uploadFileToS3 } from "../../services";
+import { uploadFile } from "../../services";
 import {
 	errorRes,
 	successRes,
@@ -15,7 +15,7 @@ const uploadMedia = async (req: CustomRequest, res: Response) => {
 		const user = await User.findById(req.user._id);
 		if (!user) throw badRequestError("Invalid user");
 
-		const { url, size } = await uploadFileToS3(req.file);
+		const { url, size } = await uploadFile(req.file);
 
 		user.storageUsage += size;
 		await user.save();

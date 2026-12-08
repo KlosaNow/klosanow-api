@@ -1,7 +1,3 @@
-import {
-	getFileSizeFromS3,
-	deleteFilesFromS3,
-	uploadFileToS3,
-} from "./awsService";
+import { getFileSize, deleteFiles, uploadFile } from "./storageService";
 
-export { getFileSizeFromS3, deleteFilesFromS3, uploadFileToS3 };
+export { getFileSize, deleteFiles, uploadFile };

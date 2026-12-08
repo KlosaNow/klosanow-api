@@ -11,12 +11,6 @@ export default app  >> This is added for vercel config, it will be later remove 
 
 This is for vercel config as well
 
-## For AWS services authentication
+## File storage
 
-changed env variable for Access key
-
-default=AWS_ACCESS_KEY
-
-current= AWS_ACCESS_KEYS
-
-the default format is a reserved key word in most platforms, and vercel happens to reserve the word for their own use case, therefore to set up env variable, S was added for differentaition.
+See the project README for the storage variables.

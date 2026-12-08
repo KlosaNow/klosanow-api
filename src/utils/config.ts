@@ -11,10 +11,18 @@ export const INFOBIP_SENDER = process.env.INFOBIP_SENDER;
 export const INFOBIP_API_KEY = process.env.INFOBIP_API_KEY;
 export const INFOBIP_BASE_URL = process.env.INFOBIP_BASE_URL;
 
-export const AWS_REGION = process.env.AWS_REGION;
-export const AWS_ACCESS_KEY = process.env.AWS_ACCESS_KEYS;
-export const AWS_BUCKET_NAME = process.env.AWS_BUCKET_NAME;
-export const AWS_SECRET_ACCESS_KEY = process.env.AWS_SECRET_ACCESS_KEY;
+// Object storage (any S3-compatible provider)
+export const STORAGE_ENDPOINT = process.env.STORAGE_ENDPOINT;
+export const STORAGE_BUCKET = process.env.STORAGE_BUCKET;
+export const STORAGE_ACCESS_KEY_ID = process.env.STORAGE_ACCESS_KEY_ID;
+export const STORAGE_SECRET_ACCESS_KEY = process.env.STORAGE_SECRET_ACCESS_KEY;
+// Optional overrides
+export const STORAGE_REGION = process.env.STORAGE_REGION || "us-east-1";
+export const STORAGE_PUBLIC_URL = (
+	process.env.STORAGE_PUBLIC_URL ||
+	// The bucket is a subdomain of the endpoint
+	STORAGE_ENDPOINT?.replace("://", `://${STORAGE_BUCKET}.`)
+)?.replace(/\/+$/, "");
 
 export const OLLAMA_HOST = process.env.OLLAMA_HOST || "http://localhost:11434";
 export const OLLAMA_MODEL = process.env.OLLAMA_MODEL || "llama3.2";
