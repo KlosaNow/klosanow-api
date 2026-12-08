@@ -3,7 +3,6 @@ import {
 	HeadObjectCommand,
 	PutObjectCommand,
 	DeleteObjectCommand,
-	ObjectCannedACL,
 } from "@aws-sdk/client-s3";
 import { v4 as uuidv4 } from "uuid";
 import mime from "mime";
@@ -15,15 +14,13 @@ import {
 	STORAGE_ACCESS_KEY_ID,
 	STORAGE_SECRET_ACCESS_KEY,
 	STORAGE_PUBLIC_URL,
-	STORAGE_FORCE_PATH_STYLE,
-	STORAGE_OBJECT_ACL,
 } from "../utils/config";
 
 // Works with any S3-compatible provider; the provider is chosen by env alone
 const client = new S3Client({
 	endpoint: STORAGE_ENDPOINT,
 	region: STORAGE_REGION,
-	forcePathStyle: STORAGE_FORCE_PATH_STYLE,
+	forcePathStyle: false,
 	credentials: {
 		accessKeyId: STORAGE_ACCESS_KEY_ID!,
 		secretAccessKey: STORAGE_SECRET_ACCESS_KEY!,
@@ -53,7 +50,8 @@ export const uploadFile = async (file: Express.Multer.File): Promise<any> => {
 			Bucket: STORAGE_BUCKET,
 			Key: filename,
 			Body: file.buffer,
-			ACL: STORAGE_OBJECT_ACL as ObjectCannedACL | undefined,
+			// Uploaded files are opened directly by their URL
+			ACL: "public-read",
 			ContentType: contentType,
 		})
 	);

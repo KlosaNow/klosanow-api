@@ -3,20 +3,6 @@ dotenv.config();
 
 export const PORT = process.env.PORT || 5000;
 
-// Browser origins allowed to open a socket connection, comma separated
-export const CORS_ORIGINS = (
-	process.env.CORS_ORIGINS ||
-	[
-		"https://klosanow-frontend.vercel.app",
-		"http://localhost:5173",
-		"https://klosanow-frontend-git-feature-study-chat-klosanow-frontend.vercel.app",
-		"https://devapp.klosanow.com",
-		"https://app.klosanow.com",
-	].join(",")
-)
-	.split(",")
-	.map((origin) => origin.trim());
-
 export const DATABASE_URI = process.env.DATABASE_URI;
 
 export const JWT_SECRET = process.env.JWT_SECRET;
@@ -26,18 +12,17 @@ export const INFOBIP_API_KEY = process.env.INFOBIP_API_KEY;
 export const INFOBIP_BASE_URL = process.env.INFOBIP_BASE_URL;
 
 // Object storage (any S3-compatible provider)
-export const STORAGE_ENDPOINT = process.env.STORAGE_ENDPOINT || undefined;
-export const STORAGE_REGION = process.env.STORAGE_REGION || "us-east-1";
+export const STORAGE_ENDPOINT = process.env.STORAGE_ENDPOINT;
 export const STORAGE_BUCKET = process.env.STORAGE_BUCKET;
 export const STORAGE_ACCESS_KEY_ID = process.env.STORAGE_ACCESS_KEY_ID;
 export const STORAGE_SECRET_ACCESS_KEY = process.env.STORAGE_SECRET_ACCESS_KEY;
-export const STORAGE_PUBLIC_URL = process.env.STORAGE_PUBLIC_URL?.replace(
-	/\/+$/,
-	""
-);
-export const STORAGE_FORCE_PATH_STYLE =
-	process.env.STORAGE_FORCE_PATH_STYLE === "true";
-export const STORAGE_OBJECT_ACL = process.env.STORAGE_OBJECT_ACL || undefined;
+// Optional overrides
+export const STORAGE_REGION = process.env.STORAGE_REGION || "us-east-1";
+export const STORAGE_PUBLIC_URL = (
+	process.env.STORAGE_PUBLIC_URL ||
+	// The bucket is a subdomain of the endpoint
+	STORAGE_ENDPOINT?.replace("://", `://${STORAGE_BUCKET}.`)
+)?.replace(/\/+$/, "");
 
 export const OLLAMA_HOST = process.env.OLLAMA_HOST || "http://localhost:11434";
 export const OLLAMA_MODEL = process.env.OLLAMA_MODEL || "llama3.2";
