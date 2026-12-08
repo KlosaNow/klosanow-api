@@ -11,6 +11,6 @@ export default app  >> This is added for vercel config, it will be later remove 
 
 This is for vercel config as well
 
-## Environment variables
+## File storage
 
-See `.env.example` in the project root for the variables the API reads.
+See the project README for the storage variables.

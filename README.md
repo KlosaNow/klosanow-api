@@ -18,27 +18,22 @@ run `yarn add` <packagename>
 
 run `yarn remove` <packagename>
 
-### Environment
+### File storage
 
-Copy `.env.example` to `.env` and fill in the values.
+Uploads go to any S3-compatible provider. Add these to `.env` (see `.env.example`).
 
-File storage works with any S3-compatible provider. Switching providers only needs new `STORAGE_*` values. Files already uploaded have to be copied to the new bucket under the same names, and the URLs saved in the database have to be updated.
+| Name | Value |
+| --- | --- |
+| `STORAGE_ENDPOINT` | Provider endpoint without the bucket name, such as `https://lon1.digitaloceanspaces.com` |
+| `STORAGE_BUCKET` | Bucket name |
+| `STORAGE_ACCESS_KEY_ID` | Access key |
+| `STORAGE_SECRET_ACCESS_KEY` | Secret key |
 
-### Deployment
+Two settings are optional. `STORAGE_REGION` defaults to `us-east-1`, and AWS S3 buckets elsewhere need their own region. `STORAGE_PUBLIC_URL` overrides the base address of uploaded files, for a CDN or custom domain.
 
-Pushing to `development` builds a Docker image, pushes it to a container registry and restarts the service on the server over SSH. Set these in the GitHub repository settings.
+Uploaded files are publicly readable, so the bucket has to allow `public-read` objects.
 
-| Name | Type | Value |
-| --- | --- | --- |
-| `REGISTRY` | variable | Registry host, such as `registry.digitalocean.com` |
-| `IMAGE_REPOSITORY` | variable | Path inside the registry, such as `my-registry/backend` |
-| `REGISTRY_USERNAME` | secret | Registry username |
-| `REGISTRY_PASSWORD` | secret | Registry password or access token |
-| `HOST`, `PORT`, `SSHKEY` | secret | SSH connection details |
-| `USERNAME` | secret | User that copies the compose file |
-| `USERNAME_MAIN` | secret | User that pulls the image and restarts the service |
-
-The server needs Docker, Docker Compose, a `klosanow-api` systemd service and a `.env` file in `/home/node/app/backend`.
+Files already uploaded to another provider have to be copied to the new bucket under the same names with public read access, and the URLs saved in the database have to be updated.
 
 ### GIT commits
 
